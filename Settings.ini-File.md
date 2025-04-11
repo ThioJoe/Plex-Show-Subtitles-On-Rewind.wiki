@@ -1,0 +1,68 @@
+Below is the current default `settings.ini` template file containing default values and descriptions for each setting.
+
+Up to date as of version: `1.0.0`
+
+```ini
+# ----------------------- Standard Settings -----------------------
+
+	# The full URL of your local server, including http, IP, and port.
+	# If https:// doesn't work, you can use http:// but only do that if it's on a local network.
+Server_URL_And_Port=http://127.0.0.1:32400
+
+	# The label you want to appear next to this app's name in your Plex account's authorized devices list.
+	# You can leave this empty or set to whatever you want. Changing it after creating the authorization token will not have an effect.
+Current_Device_Label=
+
+	# (True/False) Windows Only: Run in background mode. This will not show the the console Window at all, but will still run in the background and monitor playback.
+	# You can stop all running isntances by running the app through command line again but with "-stop" parameter.
+Background_Mode=False
+
+	# How often (in seconds) to check for rewinds during active playback.
+	# The lower this value, the faster it will respond to rewinds. However setting it below 1 second is NOT recommended because most players will only update the timestamp every 1s anyway.
+	# Default Value: 1  |  Possible Values: Any positive number (decimals allowed).
+Active_Monitor_Frequency_Seconds=1
+
+	# Rewinding further than this many seconds will cancel the displaying of subtitles.
+	# Default Value: 60  |  Possible Values: Any positive number (decimals allowed)
+Max_Rewind_Seconds=60
+
+	# After you rewind further than Max_Rewind_Seconds, for this many cycles (each cycle as long as Active_Monitor_Frequency_Seconds), further rewinds will be ignored.
+	# This is so if you are rewinding by clicking the back button many times, it doesn't immediately start showing subtitles after you pass the Max Rewind threshold.
+	# Default Value: 5  | Possible Values: Positive whole number, or zero.
+Max_Rewind_Cooldown=5
+
+	# This allows you to define a filter for which subtitle track will be chosen. If left empty it will always choose the first subtitle track.
+	# It should be a comma separated list of words or phrases, where it will try to look for any subtitle tracks that have a name that matches ALL the listed phrases.
+	# You can also start a word/phrase with a hyphen (-) to require it NOT match that. So you can exclude 'SDH' subtitles by putting '-SDH' (without quotes).
+	# Note: Not case sensitive, and any quotes and/or leading/trailing spaces for each item will be trimmed off. It uses the subtitle track displayed in Plex.
+	# Example to prefer English non-SDH subtitles:   Subtitle_Preference_Patterns=english,-sdh
+Subtitle_Preference_Patterns=
+
+# ----------------------- Advanced Settings -----------------------
+
+	# (True/False) Skip the authorization step. (Not Recommended to enable, and not supported if functionality doesn't work right)
+	# This will only work if you have configured the server to allow connections from specific devices without authorization.
+	# Note: Event based polling might not work if this is true. If it doesn't work after going idle, try setting Use_Event_Polling to false.
+Skip_Auth=False
+
+	# (True/False) Use event polling instead of timer polling. Only disable this if you have issues with maintaining the plex server connection.
+	# Default Value: True
+Use_Event_Polling=True
+
+	# Only applicable when NOT using event polling mode. How often to check for playback status (in seconds) when no media is playing.
+	# Default Value: 30  |  Possible Values: Any positive number (decimals allowed)
+Idle_Monitor_Frequency=30
+
+	# The maximum time in milliseconds to wait for a response from the server before timing out between checks.
+	# Should be shorter than the active frequency (but not required, like for testing). You can also use 'auto' to automatically use 90% of the active frequency.
+	# Default Value: auto  |  Possible Values: Any positive whole number, or "auto" (without quotes)
+Active_Timeout_Milliseconds=auto
+
+	# (True/False) Always default to using debug mode without having to use '-debug' launch parameter.
+Debug_Mode=False
+
+	# (True/False) Allow multiple instances of the app to run at the same time. Not recommended, mostly used for debugging.
+	# Default Value: False
+Allow_Duplicate_Instance=False
+
+```
