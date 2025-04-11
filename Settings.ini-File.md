@@ -4,6 +4,7 @@ Up to date as of version: `1.0.0`
 
 ```ini
 # ----------------------- Standard Settings -----------------------
+# ----------------------- Standard Settings -----------------------
 
 	# The full URL of your local server, including http, IP, and port.
 	# If https:// doesn't work, you can use http:// but only do that if it's on a local network.
@@ -38,7 +39,11 @@ Max_Rewind_Cooldown=5
 	# Example to prefer English non-SDH subtitles:   Subtitle_Preference_Patterns=english,-sdh
 Subtitle_Preference_Patterns=
 
-# ----------------------- Advanced Settings -----------------------
+# ----------------------- Advanced Settings - (Most people shouldn't need these) -----------------------
+
+	# (True/False) Always default to using debug mode without having to use '-debug' launch parameter.
+	# This doesn't change the program's behavior but will simply display more information in the console.
+Debug_Output=False
 
 	# (True/False) Skip the authorization step. (Not Recommended to enable, and not supported if functionality doesn't work right)
 	# This will only work if you have configured the server to allow connections from specific devices without authorization.
@@ -57,9 +62,6 @@ Idle_Monitor_Frequency=30
 	# Should be shorter than the active frequency (but not required, like for testing). You can also use 'auto' to automatically use 90% of the active frequency.
 	# Default Value: auto  |  Possible Values: Any positive whole number, or "auto" (without quotes)
 Active_Timeout_Milliseconds=auto
-
-	# (True/False) Always default to using debug mode without having to use '-debug' launch parameter.
-Debug_Mode=False
 
 	# (True/False) Allow multiple instances of the app to run at the same time. Not recommended, mostly used for debugging.
 	# Default Value: False
