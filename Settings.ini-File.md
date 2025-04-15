@@ -4,7 +4,6 @@ Up to date as of version: `1.0.0`
 
 ```ini
 # ----------------------- Standard Settings -----------------------
-# ----------------------- Standard Settings -----------------------
 
 	# The full URL of your local server, including http, IP, and port.
 	# If https:// doesn't work, you can use http:// but only do that if it's on a local network.
@@ -14,23 +13,19 @@ Server_URL_And_Port=http://127.0.0.1:32400
 	# You can leave this empty or set to whatever you want. Changing it after creating the authorization token will not have an effect.
 Current_Device_Label=
 
-	# (True/False) Windows Only: Run in background mode. This will not show the the console Window at all, but will still run in the background and monitor playback.
-	# You can stop all running isntances by running the app through command line again but with "-stop" parameter.
-Background_Mode=False
-
 	# How often (in seconds) to check for rewinds during active playback.
 	# The lower this value, the faster it will respond to rewinds. However setting it below 1 second is NOT recommended because most players will only update the timestamp every 1s anyway.
-	# Default Value: 1  |  Possible Values: Any positive number (decimals allowed).
-Active_Monitor_Frequency_Seconds=1
+	# Default Value: 1.2  |  Possible Values: Any positive number (decimals allowed).
+Active_Monitor_Frequency_Seconds=1.2
 
 	# Rewinding further than this many seconds will cancel the displaying of subtitles.
 	# Default Value: 60  |  Possible Values: Any positive number (decimals allowed)
 Max_Rewind_Seconds=60
 
-	# After you rewind further than Max_Rewind_Seconds, for this many cycles (each cycle as long as Active_Monitor_Frequency_Seconds), further rewinds will be ignored.
+	# After you rewind further than Max_Rewind_Seconds, for this many seconds further rewinds will be ignored.
 	# This is so if you are rewinding by clicking the back button many times, it doesn't immediately start showing subtitles after you pass the Max Rewind threshold.
-	# Default Value: 5  | Possible Values: Positive whole number, or zero.
-Max_Rewind_Cooldown=5
+	# Default Value: 4  | Possible Values: Positive number or decimal, or 0
+Max_Rewind_Cooldown_Seconds=4
 
 	# This allows you to define a filter for which subtitle track will be chosen. If left empty it will always choose the first subtitle track.
 	# It should be a comma separated list of words or phrases, where it will try to look for any subtitle tracks that have a name that matches ALL the listed phrases.
@@ -41,9 +36,12 @@ Subtitle_Preference_Patterns=
 
 # ----------------------- Advanced Settings - (Most people shouldn't need these) -----------------------
 
-	# (True/False) Always default to using debug mode without having to use '-debug' launch parameter.
-	# This doesn't change the program's behavior but will simply display more information in the console.
-Debug_Output=False
+	# The log level to use. DebugExtra contains additional 'noisy' less useful data that is mostly ignored anyway.
+	# Default: Info  |  Possible values (Least to Most Detailed): Error, Warning, Info, Verbose, Debug, DebugExtra
+Log_Level=Info
+
+	# (True/False) Log to a file in addition to the console. This will create a log file in the same directory as the app.
+Log_To_File=False
 
 	# (True/False) Skip the authorization step. (Not Recommended to enable, and not supported if functionality doesn't work right)
 	# This will only work if you have configured the server to allow connections from specific devices without authorization.
@@ -66,5 +64,34 @@ Active_Timeout_Milliseconds=auto
 	# (True/False) Allow multiple instances of the app to run at the same time. Not recommended, mostly used for debugging.
 	# Default Value: False
 Allow_Duplicate_Instance=False
+
+# ----------------------- Experimental & Development Settings  -----------------------
+# These are mostly for debugging, probably don't mess with them. Changing these could cause unexpected behavior.
+
+	# (True/False) If true, the polling pass immediately following a notification event will be discarded because it probably has no new info.
+	# Default Value: True
+Discard_Next_Pass=True
+
+	# (True/False) If true, the app will skip processing messages that have the same playback offset as the last session status check.
+	# Default Value: True
+Ignore_Pass_If_Same_View_Offset=True
+
+	# (True/False) If true, the app will send commands directly to the device IP instead of going through the server.
+	# Default Value: True
+Send_Command_Direct_To_Device=True
+
+	# After subtitles are disabled, there is a short delay when the player actually disables them. This accounts for that.
+	# Default Value: 3  |  Possible Values: Any positive number (decimals allowed)
+Pending_Disabled_Cooldown_Seconds=3
+
+	# (True/False) If true, this app will disable subtitles on the player on app startup and when a new session is detected.
+	# Default Value: False
+Disable_Subtitles_On_New_Sessions=False
+
+	# Within about 10 seconds of a player app starting a new session, it doesn't seem to respond to subtitle commands correctly, so this delay prevents subs from being activated in that time. Or set to 0 to disable.
+	# Default Value: 10  |  Possible Values: Any positive whole number.
+Initial_Session_Delay_Seconds=10
+
+
 
 ```
