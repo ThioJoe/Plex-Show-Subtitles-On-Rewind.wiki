@@ -1,6 +1,6 @@
 Below is the current default `settings.ini` template file containing default values and descriptions for each setting.
 
-Up to date as of version: `1.0.0`
+Up to date as of version: `1.1.0`
 
 ```ini
 # ----------------------- Standard Settings -----------------------
