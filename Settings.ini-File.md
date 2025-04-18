@@ -9,10 +9,6 @@ Up to date as of version: `1.2.0`
 	# If https:// doesn't work, you can use http:// but only do that if it's on a local network.
 Server_URL_And_Port=http://127.0.0.1:32400
 
-	# The label you want to appear next to this app's name in your Plex account's authorized devices list.
-	# You can leave this empty or set to whatever you want. Changing it after creating the authorization token will not have an effect.
-Current_Device_Label=
-
 	# Rewinding further than this many seconds will cancel the displaying of subtitles.
 	# Default Value: 60  |  Possible Values: Any positive number (decimals allowed)
 Max_Rewind_Seconds=60
@@ -116,5 +112,7 @@ Disable_Subtitles_On_New_Sessions=False
 	# Within about 10 seconds of a player app starting a new session, it doesn't seem to respond to subtitle commands correctly, so this delay prevents subs from being activated in that time. Or set to 0 to disable.
 	# Default Value: 10  |  Possible Values: Any positive whole number.
 Initial_Session_Delay_Seconds=10
+
+
 
 ```
