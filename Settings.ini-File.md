@@ -1,6 +1,6 @@
 Below is the current default `settings.ini` template file containing default values and descriptions for each setting.
 
-Up to date as of version: `1.3.0`
+Up to date as of version: `1.4.0`
 
 ```ini
 # ----------------------- Standard Settings -----------------------
@@ -26,6 +26,22 @@ TripleClick_PlayPause_Hotkey_Action=ToggleRewindMonitoring
 	# You can still toggle subtitles using one of the double or triple click hotkeys. You can also re-enable monitoring using a hotkey.
 	# Default Value: False
 Manual_Mode_Only=False
+
+	# (True/False) If true, this app will remember if you MANUALLY enable subtitles at the TV-show level. It will enable subs when any episode of that show is played.
+	# Note 1: The same remembered shows list will apply across all users and devices. Be aware of this if there are multiple users of your server who watch the same shows.
+	# Note 2: This only remembers the Enabled subtitle state. For example it cannot override the Always_Enable_Subtitles_Mode setting or Libraries_To_Always_Enable_Subtitles libraries.Default value: False
+Remember_Subtitles_For_TVShow_Mode=False
+
+	# A comma separated list of library names where subtitles will be enabled for all shows/movies within it.
+	# Not case sensitive, and quotes and leading/trailing spaces wil be trimmed off.
+	# Example:   Movies, TV Shows, Whatever Custom Library Name
+Libraries_To_Always_Enable_Subtitles=
+
+	# (True/False) If true, instead of monitoring for rewinds, the app simply will always enable subtitles whenever a new playback session starts.
+	# Subtitles can still be disabled via the ToggleSubtitles hotkey action, and monitoring can be turned on via the ToggleRewindMonitoring hotkey action.
+	# This will also override any other rewind-related monitoring settings. It will also override the Remember_Subtitles_For_TVShow_Mode setting.
+	# Default Value: False
+Always_Enable_Subtitles_Mode=False
 
 	# The maximum time in milliseconds between each individiual click to be considered for double and triple clicks.
 	# Try 500ms or more if you have trouble activating it. Be aware that a higher threshold could cause higher chance of false positives, 
@@ -112,7 +128,6 @@ Disable_Subtitles_On_New_Sessions=False
 	# Within about 10 seconds of a player app starting a new session, it doesn't seem to respond to subtitle commands correctly, so this delay prevents subs from being activated in that time. Or set to 0 to disable.
 	# Default Value: 10  |  Possible Values: Any positive whole number.
 Initial_Session_Delay_Seconds=10
-
 
 
 ```
