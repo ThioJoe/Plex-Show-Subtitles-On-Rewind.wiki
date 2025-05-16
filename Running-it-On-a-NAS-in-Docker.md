@@ -1,4 +1,7 @@
-Steps:
+### The Process: 
+- The general process is you need to create the Docker image using the binary, then create a container using that image.
+
+## Steps:
 1. Read the [instructions](https://github.com/ThioJoe/Plex-Show-Subtitles-On-Rewind/blob/master/Docker/Docker%20Instructions.md) in the repo's [Docker Folder](https://github.com/ThioJoe/Plex-Show-Subtitles-On-Rewind/tree/master/Docker). 
    - You'll just need the `Dockerfile` file to create the image
    - You can skip the instructions for creating the container with Docker Compose, we'll do that manually for the NAS 
